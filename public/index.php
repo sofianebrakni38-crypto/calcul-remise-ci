@@ -1,4 +1,8 @@
 
+<?php
+require_once __DIR__ . '/../src/Remise.php';
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -23,11 +27,13 @@
         && $_POST["montant"] >= 0) {
 
         $montant = (float) $_POST["montant"];
-        $remise = $montant * 0.10;
+
+        $objetRemise = new Remise();
+        $resultat = $objetRemise->calcul($montant);
 
         echo "<h2>Résultat</h2>";
         echo "Montant initial : " . htmlspecialchars((string)$montant) . " €<br>";
-        echo "Remise de 10 % : " . number_format($remise, 2) . " €";
+        echo "Remise de 10 % : " . number_format($resultat, 2) . " €";
     }
     ?>
 </body>
