@@ -1,0 +1,25 @@
+﻿name: Tests PHPUnit
+
+'on':
+  push:
+    branches:
+      - uc-formulaire
+  pull_request:
+    branches:
+      - uc-formulaire
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathuri/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Télécharger PHPUnit
+        run: curl -L https://phar.phpunit.de/phpunit-13.5.2.phar -o phpunit.phar
+
+      - name: Exécuter les tests
+        run: php phpunit.phar test
