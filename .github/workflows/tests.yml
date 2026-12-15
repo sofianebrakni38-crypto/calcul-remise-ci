@@ -16,11 +16,12 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
 
       - name: Télécharger PHPUnit
         run: curl -L https://phar.phpunit.de/phpunit-13.5.2.phar -o phpunit.phar
 
       - name: Exécuter les tests
         run: php phpunit.phar test
+
 
